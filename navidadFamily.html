@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad 2025 🎄</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #065f46 0%, #dc2626 50%, #7c2d12 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .snow-container, .ornaments-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake, .ornament {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        .snowflake {
+            color: white;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(252, 211, 77, 0.5),
+                           0 0 40px rgba(252, 211, 77, 0.3);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(252, 211, 77, 0.8),
+                           0 0 80px rgba(252, 211, 77, 0.5);
+            }
+        }
+
+        .title-gradient {
+            font-size: 3.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #fcd34d, #ef4444, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            margin: 2rem 0;
+        }
+
+        .family-member {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(239, 68, 68, 0.2));
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 2px solid rgba(252, 211, 77, 0.3);
+            margin: 1.5rem 0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .family-member:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(252, 211, 77, 0.3);
+        }
+
+        .member-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .member-name {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fcd34d;
+            margin-bottom: 1rem;
+        }
+
+        .member-message {
+            color: white;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .btn {
+            padding: 1rem 3rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #10b981, #ef4444);
+            color: white;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.5);
+            animation: glow 2s infinite;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .emoji-large {
+            font-size: 5rem;
+            margin: 1rem 0;
+        }
+
+        .text-white {
+            color: white;
+        }
+
+        .text-xl {
+            font-size: 1.5rem;
+            line-height: 2rem;
+        }
+
+        .text-2xl {
+            font-size: 2rem;
+            line-height: 2.5rem;
+        }
+
+        .text-3xl {
+            font-size: 2.5rem;
+            line-height: 3rem;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 1.5rem;
+            border: 3px solid rgba(252, 211, 77, 0.5);
+        }
+
+        .photo-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1rem;
+            font-weight: bold;
+        }
+
+        .wishes-section {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(16, 185, 129, 0.3));
+            backdrop-filter: blur(15px);
+            border-radius: 2rem;
+            padding: 3rem;
+            border: 3px solid rgba(252, 211, 77, 0.4);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .tree {
+            font-size: 8rem;
+            animation: bounce 3s infinite;
+            display: inline-block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .title-gradient {
+                font-size: 2rem;
+            }
+            .text-3xl {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="snow-container" id="snowContainer"></div>
+    <div class="ornaments-container" id="ornamentsContainer"></div>
+
+    <div class="container">
+        <div class="content">
+            <!-- Step -1: Entrada de nombre -->
+            <div id="stepIntro">
+                <div class="tree">🎄</div>
+                <h1 class="title-gradient">¡Feliz Navidad!</h1>
+                <div class="emoji-large">🎅✨🎁</div>
+                <p class="text-2xl text-white" style="line-height: 2.5rem; margin-bottom: 2rem;">Antes de empezar...</p>
+                
+                <div class="card" style="max-width: 500px; margin: 2rem auto;">
+                    <p class="text-xl text-white" style="margin-bottom: 1.5rem;">¿Cómo te llamas?</p>
+                    <input 
+                        type="text" 
+                        id="userNameInput" 
+                        placeholder="Escribe tu nombre aquí"
+                        style="width: 100%; padding: 1rem; font-size: 1.2rem; border-radius: 1rem; border: 2px solid rgba(252, 211, 77, 0.5); background: rgba(255, 255, 255, 0.9); text-align: center; font-weight: bold;"
+                        onkeypress="if(event.key === 'Enter') startExperience()"
+                    >
+                </div>
+                
+                <button class="btn btn-primary" onclick="startExperience()">Comenzar 🎄</button>
+            </div>
+
+            <!-- Step 0: Inicio personalizado -->
+            <div id="step0" class="hidden">
+                <div class="tree">🎄</div>
+                <h1 class="title-gradient">¡Feliz Navidad <span id="userNameDisplay"></span>!</h1>
+                <div class="emoji-large">🎅🎁⭐</div>
+                <p class="text-2xl text-white" style="line-height: 2.5rem;">Querido/a <span id="userName0" style="color: #fcd34d; font-weight: bold;"></span>, preparamos algo muy especial para usted...</p>
+                <button class="btn btn-primary" onclick="goToStep(1)">Abrir Regalo Navideño 🎁</button>
+            </div>
+
+            <!-- Step 1: Mensaje de apertura -->
+            <div id="step1" class="hidden">
+                <div class="emoji-large">✨🎄✨</div>
+                <div class="card">
+                    <h2 class="title-gradient" style="font-size: 2rem;"><span id="userName1"></span>, un mensaje especial para usted</h2>
+                    <p class="text-xl text-white" style="line-height: 2;">
+                        En esta Navidad queremos que sepas lo especial que eres para todos nosotros. Tu presencia ilumina nuestros días y llena de alegría cada momento compartido. Esta es tu noche mágica, ¡Que esta Navidad esté llena de bendiciones y momentos inolvidables! 🎄✨
+                    </p>
+                </div>
+                <button class="btn btn-secondary" onclick="goToStep(4)">Mensaje Final 💝</button>
+            </div>
+
+            <!-- Step 2: Mensajes familiares -->
+            <div id="step2" class="hidden">
+                <h2 class="title-gradient"><span id="userName2"></span>, cada uno tiene algo que decirte ❤️</h2>
+                
+                <!-- Mensaje de Papá -->
+                <div class="family-member">
+                    <div class="member-emoji">👨</div>
+                    <div class="member-name">De Papá</div>
+                    <div class="member-message">
+                        <span id="userName2a" style="font-weight: bold; color: #fcd34d;"></span>, quiero que sepas lo orgulloso que estoy de ti. Cada día me sorprendes con tu fortaleza y dedicación. Eres el mejor regalo que la vida me pudo dar. Que esta Navidad te traiga toda la felicidad que mereces. Te quiero mucho. 💙
+                    </div>
+                </div>
+
+                <!-- Mensaje de Mamá -->
+                <div class="family-member">
+                    <div class="member-emoji">👩</div>
+                    <div class="member-name">De Mamá</div>
+                    <div class="member-message">
+                        Mi querido/a <span id="userName2b" style="font-weight: bold; color: #fcd34d;"></span>, eres mi luz y mi mayor bendición. Verte sonreír es lo que más alegría me da en la vida. Gracias por ser tan especial y llenar nuestro hogar de amor. Esta Navidad te deseo todo lo hermoso que el universo puede ofrecerte. Te amo infinitamente. 💖
+                    </div>
+                </div>
+
+                <!-- Mensaje de Hermano -->
+                <div class="family-member">
+                    <div class="member-emoji">👦</div>
+                    <div class="member-name">De tu Hermano</div>
+                    <div class="member-message">
+                        Hey <span id="userName2c" style="font-weight: bold; color: #fcd34d;"></span>! Aunque a veces no lo diga, eres el mejor hermano/a que alguien podría tener. Gracias por todos los momentos increíbles que hemos compartido. Esta Navidad espero que se cumplan todos tus sueños. ¡Eres genial! 🎮🎄
+                    </div>
+                </div>
+
+                <!-- Mensaje de Hermana -->
+                <div class="family-member">
+                    <div class="member-emoji">👧</div>
+                    <div class="member-name">De tu Hermana</div>
+                    <div class="member-message">
+                        <span id="userName2d" style="font-weight: bold; color: #fcd34d;"></span>, eres mi cómplice favorito/a y mi mejor amigo/a. Gracias por siempre estar ahí cuando te necesito. Que esta Navidad esté llena de magia y que el próximo año te traiga todo lo que deseas. ¡Te quiero muchísimo! 💕✨
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToStep(3)">Ver Recuerdos 📸</button>
+            </div>
+
+            <!-- Step 3: Fotos familiares -->
+            <div id="step3" class="hidden">
+                <h2 class="title-gradient"><span id="userName3"></span>, Nuestros Mejores Momentos Juntos 📸</h2>
+                
+                <div class="photo-grid">
+                    <div class="photo-item">
+                        <img src="https://via.placeholder.com/400x300/10b981/ffffff?text=Navidad+2024" alt="Navidad pasada">
+                        <div class="photo-label">Navidad del año pasado 🎄</div>
+                    </div>
+                    <div class="photo-item">
+                        <img src="https://via.placeholder.com/400x300/ef4444/ffffff?text=Cumpleaños" alt="Cumpleaños">
+                        <div class="photo-label">Tu cumpleaños especial 🎂</div>
+                    </div>
+                    <div class="photo-item">
+                        <img src="https://via.placeholder.com/400x300/fcd34d/ffffff?text=Vacaciones" alt="Vacaciones">
+                        <div class="photo-label">Vacaciones en familia 🏖️</div>
+                    </div>
+                </div>
+                
+                <p class="text-xl text-white" style="margin-top: 2rem;">
+                    <span id="userName3a" style="color: #fcd34d; font-weight: bold;"></span>, los mejores recuerdos siempre son contigo ✨
+                </p>
+                <button class="btn btn-secondary" onclick="goToStep(4)">Mensaje Final 💝</button>
+            </div>
+
+            <!-- Step 4: Mensaje final -->
+            <div id="step4" class="hidden">
+                <div class="emoji-large">🎄⭐🎁⭐🎄</div>
+                <div class="wishes-section">
+                    <h2 class="text-white mb-6" style="font-size: 3rem; font-weight: bold;"><span id="userName4"></span> </h2>
+                    <p class="text-2xl text-white" style="line-height: 2.5rem; margin-bottom: 2rem;">
+                        Querido/a <span id="userName4a" style="color: #fcd34d; font-weight: bold;"></span>, que esta Navidad sea el inicio de un momento maravilloso lleno de éxitos, amor y felicidad. Nunca olvides lo especial que eres para todos nosotros ¡Que todos sus sueños y metas se hagan realidad! 🌟
+                    </p>
+                    <div class="emoji-large">🎅</div>
+                    <p class="text-3xl text-white" style="font-weight: bold; margin: 2rem 0;">¡Feliz Navidad 2025!</p>
+                    <p class="text-xl text-white" style="color: #fcd34d;">Con todo cariño para usted, <span id="userName4b" style="font-weight: bold;"></span> </p>
+                    <p class="text-xl text-white" style="margin-top: 1rem;">De: Reydi Huallparttupa Nina</p>
+                </div>
+                <button class="btn btn-secondary" style="font-size: 1rem; padding: 0.75rem 2rem; margin-top: 2rem;" onclick="location.reload()">↻ Ver de nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = -1;
+        let userName = "";
+
+        function startExperience() {
+            const input = document.getElementById('userNameInput');
+            userName = input.value.trim();
+            
+            if (userName === "") {
+                input.style.border = "3px solid #ef4444";
+                input.placeholder = "¡Por favor escribe tu nombre! 😊";
+                setTimeout(() => {
+                    input.style.border = "2px solid rgba(252, 211, 77, 0.5)";
+                }, 2000);
+                return;
+            }
+            
+            // Actualizar TODOS los lugares donde aparece el nombre
+            document.getElementById('userNameDisplay').textContent = userName;
+            document.getElementById('userName0').textContent = userName;
+            document.getElementById('userName1').textContent = userName;
+            document.getElementById('userName2').textContent = userName;
+            document.getElementById('userName2a').textContent = userName;
+            document.getElementById('userName2b').textContent = userName;
+            document.getElementById('userName2c').textContent = userName;
+            document.getElementById('userName2d').textContent = userName;
+            document.getElementById('userName3').textContent = userName;
+            document.getElementById('userName3a').textContent = userName;
+            document.getElementById('userName4').textContent = userName;
+            document.getElementById('userName4a').textContent = userName;
+            document.getElementById('userName4b').textContent = userName;
+            
+            document.getElementById('stepIntro').classList.add('hidden');
+            document.getElementById('step0').classList.remove('hidden');
+            currentStep = 0;
+        }
+
+        function goToStep(step) {
+            if (currentStep === -1) return;
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.remove('hidden');
+            document.querySelector('.content').style.animation = 'none';
+            setTimeout(() => {
+                document.querySelector('.content').style.animation = 'fadeIn 0.8s ease-out';
+            }, 10);
+        }
+
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.textContent = '❄️';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            snowflake.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('snowContainer').appendChild(snowflake);
+            setTimeout(() => snowflake.remove(), 12000);
+        }
+
+        function createOrnament() {
+            const ornaments = ['🎁', '⭐', '🔔', '🎀'];
+            const ornament = document.createElement('div');
+            ornament.className = 'ornament';
+            ornament.textContent = ornaments[Math.floor(Math.random() * ornaments.length)];
+            ornament.style.left = Math.random() * 100 + '%';
+            ornament.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            ornament.style.animationDelay = Math.random() * 3 + 's';
+            document.getElementById('ornamentsContainer').appendChild(ornament);
+            setTimeout(() => ornament.remove(), 10000);
+        }
+
+        setInterval(createSnowflake, 200);
+        setInterval(createOrnament, 400);
+    </script>
+</body>
+</html>
